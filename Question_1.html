@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Fest 2026 | Event Registration</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="../shared/theme.css">
+<style>.form{max-width:520px;margin:0 auto}.summary{list-style:none;margin-top:12px;font-weight:400;color:var(--ink)}.summary li{padding:4px 0}</style>
+</head><body>
+<div class="topbar"><span>Assignment 1 · Question 1</span><a href="../index.html">All assignments</a></div>
+<header class="hero"><h1>College Tech Fest 2026</h1><p>Pick one event, fill in your details, and you're on the list. Registration takes under a minute.</p></header>
+<main class="wrap"><form class="card form" id="registrationForm" novalidate>
+<h2>Register for an event</h2>
+<label for="name">Full name</label><input id="name" autocomplete="name" placeholder="e.g. Priya Singh"><p class="err" id="e-name"></p>
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@college.edu"><p class="err" id="e-email"></p>
+<label for="mobile">Mobile number</label><input id="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number"><p class="err" id="e-mobile"></p>
+<label for="event">Event</label>
+<select id="event"><option value="">Choose an event</option><option value="Coding Competition">Coding Competition</option><option value="Technical Quiz">Technical Quiz</option><option value="Robotics">Robotics</option></select><p class="err" id="e-event"></p>
+<span class="label">Year of study</span>
+<div class="pills" role="radiogroup" aria-label="Year of study">
+<label class="pill"><input type="radio" name="year" value="1st year"><span>1st year</span></label>
+<label class="pill"><input type="radio" name="year" value="2nd year"><span>2nd year</span></label></div><p class="err" id="e-year"></p>
+<button class="btn block" type="submit">Register now</button>
+<div id="message" role="status" aria-live="polite"></div>
+</form></main>
+<script>
+const form=document.getElementById("registrationForm"),box=document.getElementById("message");
+const rules={
+ name:v=>v.length<2?"Enter your full name.":"",
+ email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?"":"Enter a valid email, like you@college.edu.",
+ mobile:v=>/^\d{10}$/.test(v)?"":"Enter a 10-digit mobile number.",
+ event:v=>v?"":"Choose an event."};
+const set=(k,t)=>{document.getElementById("e-"+k).textContent=t;const f=document.getElementById(k);if(f)f.classList.toggle("invalid",!!t)};
+Object.keys(rules).forEach(k=>document.getElementById(k).addEventListener("blur",e=>set(k,rules[k](e.target.value.trim()))));
+form.addEventListener("submit",e=>{
+ e.preventDefault();let ok=true;const data={};
+ for(const k in rules){data[k]=document.getElementById(k).value.trim();const t=rules[k](data[k]);set(k,t);if(t)ok=false}
+ const y=form.querySelector('input[name="year"]:checked');set("year",y?"":"Select your year.");if(!y)ok=false;
+ if(!ok){box.className="msg bad";box.textContent="Fix the highlighted fields and try again.";return}
+ box.className="msg ok";box.innerHTML="";
+ const h=document.createElement("div");h.textContent="You're registered, "+data.name.split(" ")[0]+"!";
+ const ul=document.createElement("ul");ul.className="summary";
+ [data.event+" · "+y.value,"Confirmation sent to "+data.email].forEach(s=>{const li=document.createElement("li");li.textContent=s;ul.append(li)});
+ box.append(h,ul);form.reset();
+});
+</script></body></html>
